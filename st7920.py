@@ -10,7 +10,8 @@ class ST7920:
 		if spi_dev is None:
 			self.spi = spidev.SpiDev()
 			self.spi.open(0,1)
-
+		else:
+			self.spi = spi_dev
 		self.spi.max_speed_hz = max_speed_hz
 		self.send(0,0,0x30) # basic instruction set
 		self.send(0,0,0x30) # repeated
