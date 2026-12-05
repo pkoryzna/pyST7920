@@ -9,7 +9,7 @@ class ST7920:
 	def __init__(self, spi_dev=None, max_speed_hz=1800000, font_path=None):
 		if spi_dev is None:
 			self.spi = spidev.SpiDev()
-			self.spi.open(0,1)
+			self.spi.open(0,0)
 		else:
 			self.spi = spi_dev
 		self.spi.max_speed_hz = max_speed_hz
