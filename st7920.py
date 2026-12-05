@@ -1,10 +1,12 @@
+import os.path
+
 import spidev
 import png
 from copy import deepcopy
-
+import os
 class ST7920:
 
-	def __init__(self, spi_dev=None, max_speed_hz=1800000):
+	def __init__(self, spi_dev=None, max_speed_hz=1800000, font_path=None):
 		if spi_dev is None:
 			self.spi = spidev.SpiDev()
 			self.spi.open(0,1)
@@ -19,8 +21,8 @@ class ST7920:
 		self.send(0,0,0x36) #enable graphics display
 		
 		self.set_rotation(0) # rotate to 0 degrees
-		
-		self.fontsheet = self.load_font_sheet("fontsheet.png", 6, 8)
+
+		self.fontsheet = self.load_font_sheet(os.path.abspath(os.path.join(__file__, "..", "fontsheet.png")), 6, 8)
 		
 		self.clear()
 		self.currentlydisplayedfbuff = None
