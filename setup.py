@@ -9,5 +9,5 @@ setup(
     author='patryk',
     author_email='',
     description='',
-    install_requires=['spidev', 'pypng']
+    install_requires=["spidev; sys_platform == 'linux'", 'pypng']
 )
