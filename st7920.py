@@ -3,12 +3,13 @@ import png
 from copy import deepcopy
 
 class ST7920:
-	def __init__(self):
-		self.spi = spidev.SpiDev()
-		self.spi.open(0,0)
-		self.spi.cshigh = True # use inverted CS
-		self.spi.max_speed_hz = 1800000 # set SPI clock to 1.8MHz, up from 125kHz
-		
+
+	def __init__(self, spi_dev=None, max_speed_hz=1800000):
+		if spi_dev is None:
+			self.spi = spidev.SpiDev()
+			self.spi.open(0,1)
+
+		self.spi.max_speed_hz = max_speed_hz
 		self.send(0,0,0x30) # basic instruction set
 		self.send(0,0,0x30) # repeated
 		self.send(0,0,0x0C) # display on
